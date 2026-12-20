@@ -7,6 +7,7 @@ Blue team focused, Arch-based Linux distro.
 # Goals
 
 > Live ISO for SOC / DFIR work.
+
 > Installable as a daily system.
 
 License: GPL-3.0
