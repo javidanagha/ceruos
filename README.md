@@ -3,7 +3,7 @@
 
 Blue team focused, Arch-based Linux distro.
 
-> Project is in an early development. CeruOS started as a personal hobby project out of boredom.
+> Project is in early development. CeruOS started as a personal hobby project out of boredom.
 
 # Goals
 
