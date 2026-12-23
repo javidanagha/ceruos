@@ -129,3 +129,12 @@ zsh
 fastfetch
 ceruos-settings
 
+xorg-server
+xfce4
+xfce4-notifyd
+lightdm
+lightdm-gtk-greeter
+gvfs
+firefox
+noto-fonts
+papirus-icon-theme
