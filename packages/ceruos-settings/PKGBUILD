@@ -1,0 +1,22 @@
+# Maintainer: Javidan <https://github.com/javidanagha>
+pkgname=ceruos-settings
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Default settings for CeruOS"
+arch=('any')
+url="https://github.com/javidanagha/ceruos"
+license=('GPL-3.0-only')
+depends=('fastfetch')
+backup=('etc/xdg/fastfetch/config.jsonc' 'etc/motd')
+source=('ceruos-logo.txt' 'fastfetch.jsonc' 'os-release' 'motd')
+sha256sums=('46a9e38e21f599ee332d0505f16258e7236990a039ce5414ee941de4956f3c09'
+            '7f89d35e702371e8394c00e3ad080e33fd73f7764ef9901d10b5d2825f41f8ef'
+            '5662e72e35db258898faf9492ae33f1ee9dd65b35b82953a645dfe6e14c22407'
+            '1a76ecfb37d24b9cf41e917656866051563d8a381b33b4a20e8f1554750d0c94')
+
+package() {
+  install -Dm644 "$srcdir/ceruos-logo.txt" "$pkgdir/usr/share/ceruos/ceruos-logo.txt"
+  install -Dm644 "$srcdir/fastfetch.jsonc" "$pkgdir/etc/xdg/fastfetch/config.jsonc"
+  install -Dm644 "$srcdir/os-release" "$pkgdir/etc/os-release"
+  install -Dm644 "$srcdir/motd" "$pkgdir/etc/motd"
+}
