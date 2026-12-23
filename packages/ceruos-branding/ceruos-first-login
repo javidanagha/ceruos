@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Apply CeruOS defaults once per user and monitor
+state="${XDG_CONFIG_HOME:-$HOME/.config}/ceruos/applied"
+wallpaper=/usr/share/backgrounds/ceruos/wallpaper.png
+mkdir -p "$(dirname "$state")"
+touch "$state"
+
+xrandr --listmonitors | while read -r -a field; do
+  [[ "${field[0]}" == "Monitors:" ]] && continue
+  monitor="${field[-1]}"
+  grep -qxF "$monitor" "$state" && continue
+  xfconf-query -c xfce4-desktop -n -t string -s "$wallpaper" -p "/backdrop/screen0/monitor$monitor/workspace0/last-image" &&
+    echo "$monitor" >> "$state"
+done
+
+if ! grep -qxF menu "$state" &&
+  [[ "$(xfconf-query -c xfce4-panel -p /plugins/plugin-1)" == applicationsmenu ]]; then
+  xfconf-query -c xfce4-panel -n -t string -s ceruos -p /plugins/plugin-1/button-icon &&
+    echo menu >> "$state"
+fi
