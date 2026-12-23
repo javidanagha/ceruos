@@ -1,8 +1,0 @@
-NAME="CeruOS"
-PRETTY_NAME="CeruOS"
-ID=ceruos
-ID_LIKE=arch
-BUILD_ID=rolling
-ANSI_COLOR="38;2;3;224;250"
-HOME_URL="https://github.com/javidanagha/ceruos"
-LOGO=ceruos
