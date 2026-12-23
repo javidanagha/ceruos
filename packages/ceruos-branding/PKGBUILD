@@ -1,0 +1,30 @@
+# Maintainer: Javidan <https://github.com/javidanagha>
+pkgname=ceruos-branding
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="CeruOS wallpapers, icon and XFCE defaults"
+arch=("any")
+url="https://github.com/javidanagha/ceruos"
+license=("GPL-3.0-only")
+depends=("adw-gtk-theme" "papirus-icon-theme" "xfconf" "xorg-xrandr")
+backup=("etc/lightdm/lightdm-gtk-greeter.conf.d/50-ceruos.conf")
+source=("ceruos-wallpaper-1920x1080.png" "ceruos-lockscreen-1920x1080.png" "ceruos-menu.svg"
+        "ceruos-first-login" "ceruos-first-login.desktop" "xsettings.xml" "lightdm-greeter.conf")
+sha256sums=('34ad7044a77546bc7ac17a24963b325abaf77aaa9bb9dd68031cb4c53d228566'
+            '0cc1233dd88d1d7be90ee6f3c576ad03da68cd4ebdebee19403d3d16c6ee5326'
+            '6107139a83b0bc251a74a78a27f4f2cec005aef69a0950970c63065d965f9220'
+            '2dffc60d01a5c539187aa6fc2557110d30a71e77579d86785a7db55e981d1d4d'
+            '82771513f514cb74920bc566790ad16ecabce2d21a41b8c7f07dafd996e70000'
+            '64fc7c64b0a12316193200aa5d3650af7408c1b829e0dc06e9ab6d5b1d944b1f'
+            'edbd726450afd609f9d6d5b6d9dc5328bdc908c26034baacd7dd878824a5b3ea')
+
+package() {
+  cd "$srcdir"
+  install -Dm644 ceruos-wallpaper-1920x1080.png "$pkgdir/usr/share/backgrounds/ceruos/wallpaper.png"
+  install -Dm644 ceruos-lockscreen-1920x1080.png "$pkgdir/usr/share/backgrounds/ceruos/lockscreen.png"
+  install -Dm644 ceruos-menu.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/ceruos.svg"
+  install -Dm755 ceruos-first-login "$pkgdir/usr/lib/ceruos/first-login"
+  install -Dm644 ceruos-first-login.desktop "$pkgdir/etc/xdg/autostart/ceruos-first-login.desktop"
+  install -Dm644 xsettings.xml "$pkgdir/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml"
+  install -Dm644 lightdm-greeter.conf "$pkgdir/etc/lightdm/lightdm-gtk-greeter.conf.d/50-ceruos.conf"
+}

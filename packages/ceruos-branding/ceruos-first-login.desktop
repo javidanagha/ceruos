@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=CeruOS first login
+Exec=/usr/lib/ceruos/first-login
+OnlyShowIn=XFCE;
+NoDisplay=true
